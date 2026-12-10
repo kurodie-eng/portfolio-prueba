@@ -1,0 +1,80 @@
+/* ==========================================================================
+   Design Tokens & Theme Variables (Light Mode Default + Dark Mode)
+   ========================================================================== */
+
+:root {
+  /* Tipografía */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Paleta Modo Claro (Default) */
+  --bg-page: #F6F7F9;
+  --bg-ambient-1: rgba(37, 78, 219, 0.08);
+  --bg-ambient-2: rgba(92, 138, 230, 0.10);
+
+  --surface-glass: rgba(255, 255, 255, 0.72);
+  --surface-glass-strong: rgba(255, 255, 255, 0.88);
+  --surface-subtle: rgba(20, 24, 33, 0.04);
+
+  --border-glass: rgba(20, 24, 33, 0.10);
+  --border-glass-highlight: rgba(255, 255, 255, 0.85);
+
+  --text-primary: #141821;
+  --text-secondary: #4D5668;
+  --text-muted: #6C7689;
+
+  --accent-primary: #254EDB;
+  --accent-primary-hover: #1D3FB5;
+  --accent-soft: rgba(37, 78, 219, 0.10);
+  --accent-text: #FFFFFF;
+
+  --shadow-glass: 0 12px 36px -8px rgba(20, 24, 33, 0.08), 0 2px 8px -2px rgba(20, 24, 33, 0.04);
+  --shadow-float: 0 14px 32px rgba(37, 78, 219, 0.24);
+
+  /* Skeleton Loader */
+  --skeleton-base: rgba(20, 24, 33, 0.07);
+  --skeleton-shimmer: rgba(255, 255, 255, 0.65);
+
+  /* Espaciado y Radios */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  --blur-glass: 18px;
+  --nav-height: 72px;
+  --container-max: 1280px;
+
+  /* Transiciones */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 180ms var(--ease-out);
+  --transition-med: 320ms var(--ease-out);
+}
+
+[data-theme="dark"] {
+  --bg-page: #0C1018;
+  --bg-ambient-1: rgba(110, 149, 255, 0.12);
+  --bg-ambient-2: rgba(56, 189, 248, 0.08);
+
+  --surface-glass: rgba(20, 26, 38, 0.68);
+  --surface-glass-strong: rgba(24, 31, 46, 0.88);
+  --surface-subtle: rgba(238, 241, 246, 0.05);
+
+  --border-glass: rgba(238, 241, 246, 0.12);
+  --border-glass-highlight: rgba(255, 255, 255, 0.14);
+
+  --text-primary: #EEF1F6;
+  --text-secondary: #B4BDD0;
+  --text-muted: #8490A7;
+
+  --accent-primary: #6E95FF;
+  --accent-primary-hover: #89AAFF;
+  --accent-soft: rgba(110, 149, 255, 0.16);
+  --accent-text: #0B101B;
+
+  --shadow-glass: 0 18px 44px -10px rgba(0, 0, 0, 0.45), 0 2px 10px -2px rgba(0, 0, 0, 0.3);
+  --shadow-float: 0 14px 32px rgba(0, 0, 0, 0.45);
+
+  --skeleton-base: rgba(238, 241, 246, 0.08);
+  --skeleton-shimmer: rgba(238, 241, 246, 0.16);
+}

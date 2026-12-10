@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>León G. — Portafolio de Escritor</title>
+  <meta name="description" content="Portafolio literario interactivo con visor 3D de escritos, trayectoria narrativa y archivo de obras.">
+
+  <!-- Google Fonts: Fraunces (Variable Serif) + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+
+  <!-- Import Map para Three.js ligero vía ES Module CDN -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Barra de Navegación Anclada Superior -->
+    <header class="navbar" role="banner">
+      <div class="navbar-inner">
+        <a href="#inicio" class="brand-link">
+          <span class="brand-mark" aria-hidden="true">L</span>
+          <span>León G.</span>
+        </a>
+
+        <nav aria-label="Navegación principal">
+          <ul class="nav-links">
+            <li><a href="#inicio" class="nav-link active">Cristal 3D</a></li>
+            <li><a href="#sobre-mi" class="nav-link">Sobre mí</a></li>
+            <li><a href="#experiencia" class="nav-link">Experiencia</a></li>
+            <li><a href="#portafolio" class="nav-link">Escritos</a></li>
+            <li><a href="#redes" class="nav-link">Redes</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <button type="button" id="simulate-slow-net-btn" class="icon-btn" title="Probar carga con red limitada (Skeleton Loader)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+              <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+              <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+              <line x1="12" y1="20" x2="12.01" y2="20"></line>
+            </svg>
+            <span class="hide-on-xs">Simular red lenta</span>
+          </button>
+
+          <button type="button" id="theme-toggle-btn" class="icon-btn" aria-label="Cambiar entre modo claro y oscuro">
+            <svg id="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg id="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: none;">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <span id="theme-label">Oscuro</span>
+          </button>
+
+          <button type="button" id="mobile-menu-btn" class="icon-btn mobile-menu-btn" aria-label="Abrir menú" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Menú Móvil -->
+    <nav id="mobile-drawer" class="mobile-drawer" aria-label="Navegación móvil">
+      <a href="#inicio" class="nav-link">Cristal 3D</a>
+      <a href="#sobre-mi" class="nav-link">Sobre mí</a>
+      <a href="#experiencia" class="nav-link">Experiencia</a>
+      <a href="#portafolio" class="nav-link">Escritos</a>
+      <a href="#redes" class="nav-link">Redes</a>
+    </nav>
+
+    <!-- Contenido Principal (CSS Grid) -->
+    <main class="main-grid">
+      <!-- Aviso dinámico de red limitada -->
+      <div id="network-banner" class="network-banner" role="status" aria-live="polite">
+        <span id="network-banner-text">Conexión limitada detectada: cargando secciones progresivamente.</span>
+      </div>
+
+      <!-- Sección Central: Protagonista 3D (Cristal de Escritos) -->
+      <section id="inicio" class="section-block glass-panel showcase-grid" aria-labelledby="hero-heading">
+        <div>
+          <span class="eyebrow-pill">Escritor &amp; Narrador</span>
+          <h1 id="hero-heading" class="hero-title">Palabras suspendidas en cristal y memoria.</h1>
+          <p class="hero-subtitle">
+            Explora mi archivo literario interactivo. Arrastra el prisma de cristal de un lado a otro para descubrir cada obra, su atmósfera y leer un fragmento.
+          </p>
+
+          <div class="active-writing-meta" id="active-writing-meta">
+            <!-- Hidratado dinámicamente -->
+            <div class="skeleton-block skeleton-line title"></div>
+            <div class="skeleton-block skeleton-line medium"></div>
+            <div class="skeleton-block skeleton-line short"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="crystal-stage" id="crystal-stage" aria-label="Visor 3D interactivo de escritos">
+            <div class="crystal-hud-top">
+              <span class="crystal-badge" id="crystal-genre-badge">Cargando...</span>
+              <span class="crystal-badge">Arrastra para cambiar</span>
+            </div>
+
+            <!-- Imagen estática con transición suave hacia el elemento 3D -->
+            <div class="crystal-static-preview" id="crystal-static-preview">
+              <div class="crystal-static-frame">
+                <img id="crystal-static-img" src="assets/images/cover-1.jpg" alt="Portada del escrito seleccionado">
+              </div>
+            </div>
+
+            <!-- Contenedor del Canvas Three.js -->
+            <div class="crystal-canvas-wrap" id="crystal-canvas-wrap"></div>
+
+            <div class="crystal-hud-bottom">
+              <div class="crystal-dots" id="crystal-dots" role="tablist" aria-label="Seleccionar escrito"></div>
+              <div class="crystal-nav-btns">
+                <button type="button" class="crystal-nav-btn" id="crystal-prev" aria-label="Escrito anterior">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                </button>
+                <button type="button" class="crystal-nav-btn" id="crystal-next" aria-label="Siguiente escrito">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Secciones: Sobre mí + Experiencia como escritor -->
+      <div class="profile-grid">
+        <section id="sobre-mi" class="section-block glass-panel" aria-labelledby="about-heading">
+          <h2 id="about-heading" class="section-heading">Sobre mí</h2>
+          <div id="about-content">
+            <div class="skeleton-block skeleton-line title" style="margin-top: 1rem;"></div>
+            <div class="skeleton-block skeleton-line"></div>
+            <div class="skeleton-block skeleton-line medium"></div>
+            <div class="skeleton-block skeleton-line short"></div>
+          </div>
+        </section>
+
+        <section id="experiencia" class="section-block glass-panel" aria-labelledby="exp-heading">
+          <h2 id="exp-heading" class="section-heading">Experiencia como escritor</h2>
+          <p class="section-desc" style="margin-top: 0.4rem;">Trayectoria editorial, publicaciones y colaboraciones literarias.</p>
+          <div id="experience-content" class="experience-list" style="margin-top: 1.25rem;">
+            <div class="skeleton-block skeleton-card-box"></div>
+            <div class="skeleton-block skeleton-card-box"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Sección: Portafolio de Escritos y Trabajos Realizados -->
+      <section id="portafolio" class="section-block glass-panel" aria-labelledby="portfolio-heading">
+        <div class="flex-between">
+          <div>
+            <h2 id="portfolio-heading" class="section-heading">Portafolio de escritos</h2>
+            <p class="section-desc" style="margin-top: 0.35rem;">Filtra por género o selecciona una obra para proyectarla en el cristal 3D.</p>
+          </div>
+          <span id="writings-counter" class="counter-badge" aria-live="polite">0 escritos</span>
+        </div>
+
+        <div id="writings-filters" class="flex-row" style="margin-top: 1.15rem;" role="group" aria-label="Filtrar escritos por género">
+          <!-- Botones de filtro generados por JS -->
+        </div>
+
+        <div id="writings-grid" class="writings-grid" style="margin-top: 1.35rem;">
+          <div class="skeleton-block skeleton-card-box"></div>
+          <div class="skeleton-block skeleton-card-box"></div>
+          <div class="skeleton-block skeleton-card-box"></div>
+          <div class="skeleton-block skeleton-card-box"></div>
+        </div>
+      </section>
+
+      <!-- Sección: Redes Sociales -->
+      <section id="redes" class="section-block glass-panel" aria-labelledby="socials-heading">
+        <div class="flex-between">
+          <div>
+            <h2 id="socials-heading" class="section-heading">Redes y espacios de lectura</h2>
+            <p class="section-desc" style="margin-top: 0.35rem;">Sigue mis publicaciones periódicas, boletines y lecturas en voz alta.</p>
+          </div>
+        </div>
+
+        <div id="socials-content" class="socials-flex" style="margin-top: 1.25rem;">
+          <div class="skeleton-block skeleton-line" style="width: 140px; height: 44px;"></div>
+          <div class="skeleton-block skeleton-line" style="width: 140px; height: 44px;"></div>
+          <div class="skeleton-block skeleton-line" style="width: 140px; height: 44px;"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>© <span id="footer-year"></span> León G. — Portafolio literario interactivo (Prueba de concepto).</span>
+        <span>Arquitectura CSS Grid &amp; Flexbox · Visor 3D Three.js</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Botón Flotante de Soporte / Contacto Anclado en el Fondo -->
+  <button type="button" id="fab-contact" class="fab-contact" aria-label="Abrir soporte y contacto">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+    </svg>
+    <span>Soporte / Contacto</span>
+  </button>
+
+  <!-- Modal de Lectura de Escrito -->
+  <div id="reading-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="reading-modal-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <span id="reading-modal-genre" class="writing-genre"></span>
+          <h3 id="reading-modal-title" class="section-heading" style="margin-top: 0.25rem;"></h3>
+          <p id="reading-modal-meta" class="exp-place" style="margin-top: 0.2rem;"></p>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="reading-modal" aria-label="Cerrar lectura">Cerrar</button>
+      </div>
+      <div id="reading-modal-body" class="modal-reading-body"></div>
+    </div>
+  </div>
+
+  <!-- Modal de Soporte / Contacto -->
+  <div id="contact-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title">
+    <div class="modal-panel" style="max-width: 520px;">
+      <div class="modal-header">
+        <div>
+          <h3 id="contact-modal-title" class="section-heading">Soporte y Contacto</h3>
+          <p class="section-desc" style="margin-top: 0.25rem;">¿Colaboraciones editoriales, encargos o comentarios sobre algún escrito?</p>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="contact-modal" aria-label="Cerrar contacto">Cerrar</button>
+      </div>
+      <form id="contact-form" class="contact-form">
+        <div class="form-field">
+          <label for="contact-name">Tu nombre</label>
+          <input type="text" id="contact-name" required placeholder="Ej. Sofía Martínez">
+        </div>
+        <div class="form-field">
+          <label for="contact-email">Correo electrónico</label>
+          <input type="email" id="contact-email" required placeholder="sofia@ejemplo.com">
+        </div>
+        <div class="form-field">
+          <label for="contact-message">Mensaje</label>
+          <textarea id="contact-message" required placeholder="Cuéntame sobre tu proyecto o consulta..."></textarea>
+        </div>
+        <div class="flex-between">
+          <span id="contact-status" class="form-status" role="status"></span>
+          <button type="submit" class="btn-primary">Enviar mensaje</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
