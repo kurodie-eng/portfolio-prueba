@@ -1,133 +1,146 @@
 /* ==========================================================================
-   Datos de Muestra del Portafolio (Orientado a Escritor)
-   Reemplaza estos placeholders con tu información real cuando lo desees.
+   Datos del Portafolio (Escritos Reales en assets/text/ y Portadas)
    ========================================================================== */
 
 export const authorProfile = {
-  name: "León G.",
-  tagline: "Narrativa breve, ensayo y ficción especulativa",
+  name: "José Uriel Villanueva Donjuan",
+  tagline: "Narrativa breve, suspenso psicológico y fantasía",
   bio: [
-    "Escribo historias que habitan en la frontera entre lo cotidiano y lo insólito. Me interesa cómo la memoria, la arquitectura de los espacios y los pequeños silencios transforman la manera en que entendemos el tiempo.",
-    "Este portafolio reúne una selección curada de relatos, ensayos y cuadernos poéticos concebidos como piezas vivas: cada obra se encapsula en su propio prisma visual para invitar a una lectura pausada."
+    "Escribo historias que transitan entre la vulnerabilidad humana, el suspenso cotidiano y los mundos fantásticos. Me interesa explorar cómo las decisiones límite, la memoria y la empatía transforman a quienes las viven.",
+    "Este portafolio reúne mis relatos y proyectos narrativos originales junto a piezas de fantasía urbana e isekai, presentados en un libro interactivo para una lectura pausada."
   ],
   specialties: [
-    "Relato corto",
-    "Ensayo literario",
-    "Ficción especulativa",
-    "Poesía contemporánea",
-    "Edición de estilo"
+    "Suspenso psicológico",
+    "Drama introspectivo",
+    "Relato emotivo",
+    "Fantasía urbana",
+    "Isekai / Crossover"
   ]
 };
 
 export const experienceList = [
   {
     period: "2024 — Actualidad",
-    role: "Autor y Editor de Boletín",
-    place: "Substack · Tinta & Margen",
-    summary: "Publicación quincenal de crónicas, ensayos sobre el oficio de escribir y relatos breves para una comunidad de lectores."
+    role: "Autor de Narrativa Breve y Ficción",
+    place: "Archivo Literario Personal",
+    summary: "Creación de relatos psicológicos y dramáticos centrados en la introspección, el suspenso y la perspectiva emocional de sus protagonistas."
   },
   {
-    period: "2023 — 2025",
-    role: "Colaborador Narrativo",
-    place: "Revista Literaria Bruma",
-    summary: "Autor de cuatro relatos seleccionados en ediciones temáticas sobre memoria urbana y literatura fantástica."
+    period: "2023 — Actualidad",
+    role: "Escritor de Fanfiction y Crossover",
+    place: "Fantasía Urbana & Isekai",
+    summary: "Desarrollo de historias de largo aliento que cruzan universos como Toaru Majutsu no Index con entornos de chicas mágicas y academias de magia."
   },
   {
-    period: "2022",
-    role: "Antología Colectiva",
-    place: "Ediciones del Umbral · Voces de Cristal",
-    summary: "Participación con el cuento «El Archivo de las Mareas», finalista en el certamen regional de narrativa breve."
+    period: "2022 — 2024",
+    role: "Narrativa Académica y Certámenes",
+    place: "Instituto Tecnológico Superior de Rioverde",
+    summary: "Redacción de cuentos cortos como «Luz en el camino» y «Un instante en la eternidad», explorando el ritmo narrativo y el giro psicológico."
   },
   {
     period: "2020 — 2022",
-    role: "Tallerista y Corrector de Estilo",
-    place: "Colectivo Palabra Viva",
-    summary: "Acompañamiento a nuevos autores en estructura narrativa, ritmo de prosa y revisión editorial."
+    role: "Construcción de Mundos y Diálogo",
+    place: "Talleres y Práctica Independiente",
+    summary: "Enfoque en caracterización de personajes, tensión atmosférica y narrativa bilingüe (español e inglés)."
   }
 ];
 
 export const writingsCatalog = [
   {
-    id: "archivo-mareas",
-    title: "El Archivo de las Mareas",
-    genre: "Relato",
+    id: "luz-en-el-camino",
+    title: "Luz en el camino",
+    genre: "Suspenso psicológico",
     year: "2025",
-    readTime: "12 min",
-    cover: "assets/images/cover-1.jpg",
-    synopsis: "Un cartógrafo descubre en un faro abandonado una colección de cartas escritas con sal que solo pueden leerse cuando sube la marea.",
-    excerpt: [
-      "El faro llevaba tres inviernos apagado, pero sus escaleras aún conservaban el crujido exacto de quien sube con prisa antes de la tormenta. Mateo dejó la linterna sobre el alféizar y observó la mesa de roble: allí no había mapas ni bitácoras de navegación, sino frascos de vidrio numerados con tinta azul.",
-      "Cada frasco guardaba un pliego doblado en cuatro. Al principio pensó que las hojas estaban en blanco, hasta que la humedad de la ventana abierta empezó a despertar los trazos. Las letras aparecían lentas, cristalinas, como si el papel recordara el mar del que había salido.",
-      "«Quien lee en tierra firme olvida la corriente», decía la primera línea. Mateo comprendió entonces que no estaba catalogando un archivo olvidado, sino escuchando la única conversación que el océano había logrado sostener con el tiempo."
-    ]
-  },
-  {
-    id: "geometria-silencio",
-    title: "Geometría del Silencio",
-    genre: "Ensayo",
-    year: "2024",
     readTime: "8 min",
-    cover: "assets/images/cover-2.jpg",
-    synopsis: "Reflexión sobre los espacios en blanco en la página, la pausa respiratoria y el peso arquitectónico de lo que un texto decide callar.",
+    cover: "assets/images/Luz.jpeg",
+    pdf: "assets/text/Luz en el camino.pdf",
+    synopsis: "Tras una entrevista laboral fallida en una ciudad ajena, una joven acepta subir a un taxi bajo la lluvia buscando un poco de calidez; sin embargo, el desvío por una ruta solitaria revela una amenaza silenciosa que la obliga a aprender a mirar el mundo con cautela.",
     excerpt: [
-      "Solemos pensar que escribir consiste en llenar un espacio vacío con palabras precisas. Sin embargo, los textos que perduran en la memoria funcionan de manera inversa: construyen habitaciones donde el lector puede caminar sin tropezar con el exceso.",
-      "En la arquitectura minimalista, la luz no existe sin el muro que la recorta. En la prosa ocurre algo idéntico: el silencio entre dos párrafos —esa breve suspensión antes de un giro— es el verdadero material estructural del relato.",
-      "Aprender a detener la frase medio segundo antes de explicarlo todo es confiar en la inteligencia emocional de quien lee al otro lado del cristal."
+      "A veces pienso que la amargura es contagiosa. No llega de golpe; se filtra despacio. En los gestos secos, en las miradas que evitan encontrarse, en la prisa constante por no detenerse en nadie.",
+      "Llovía esa noche. Una lluvia persistente, casi resignada. Las luces de la ciudad se estiraban sobre el asfalto mojado y todo parecía deslizarse sin dirección, yo incluida. Entonces apareció una luz entre la neblina: un taxi se detuvo frente a mí.",
+      "El taxi avanzaba y la ciudad comenzaba a cambiar. Las calles se volvían más silenciosas, más amplias, menos iluminadas. —Tranquila —dijo él, quizá notando mi rigidez—. Vas a llegar bien."
     ]
   },
   {
-    id: "ciudad-vidrio",
-    title: "Crónica de la Ciudad de Vidrio",
-    genre: "Ficción",
+    id: "instante-eternidad",
+    title: "Un instante en la eternidad",
+    genre: "Drama psicológico",
+    year: "2025",
+    readTime: "9 min",
+    cover: "assets/images/eot.jpeg",
+    pdf: "assets/text/Un instante en la eternidad.pdf",
+    synopsis: "En el momento más oscuro de su vida, Ramón cree recibir una segunda oportunidad al despertar con el abrazo de su padre y el aroma de su pastel favorito de la infancia, hasta que un paseo junto al lago desvela una verdad desgarradora.",
+    excerpt: [
+      "Al despertar, el sol se filtraba por mis ventanas, y el monótono sonido de mi computadora ahora era ahogado por el canto de las aves. Eventualmente, una pequeña chispa surgió en mí: «¿Qué hay que perder si vivo un día más?»",
+      "Bajé por las escaleras y me dirigí a la cocina, donde para mi sorpresa, se encontraba mi padre decorando un pequeño pastel. —¡Feliz cumpleaños Ramón! —exclamó con entusiasmo.",
+      "Durante el paseo solo existió el sonido de nuestros interminables pasos, hasta que ante mi mirada se presentaba un gran lago en medio de un bosque frondoso, rodeado por unas pocas bancas que parecían detenidas en el tiempo."
+    ]
+  },
+  {
+    id: "en-otros-ojos",
+    title: "En otros ojos",
+    genre: "Relato emotivo",
     year: "2024",
-    readTime: "15 min",
-    cover: "assets/images/cover-3.jpg",
-    synopsis: "En una metrópoli suspendida entre la niebla, los habitantes conservan sus recuerdos más frágiles dentro de prismas translúcidos.",
+    readTime: "6 min",
+    cover: "assets/images/ojos.jpeg",
+    pdf: "assets/text/En otros ojos.pdf",
+    synopsis: "Narrado desde la inocente y altiva perspectiva de un gato doméstico, el texto recorre su vida cotidiana junto a sus «padres» y su inseparable hermano canino, hasta que un accidente repentino convierte sus últimos instantes en una despedida silenciosa llena de amor.",
     excerpt: [
-      "Al caer la tarde, las torres de Caelum no reflejaban el cielo: proyectaban fragmentos de tardes pasadas. Cada ciudadano llevaba colgado al pecho un pequeño prisma donde depositaba una escena que no quería perder —el sonido de una risa, el olor del pan recién horneado, la primera lluvia de octubre.",
-      "Clara trabajaba como pulidora de recuerdos opacos. Cuando alguien olvidaba el motivo de una tristeza antigua, el cristal perdía su transparencia y debía ser devuelto a la luz mediante lectura paciente.",
-      "Aquel martes recibió un prisma sin nombre que vibraba con un tono cobalto profundo; en su interior no había una imagen fija, sino una pregunta que nadie en la ciudad se había atrevido a formular en voz alta."
+      "No hay muchas de mis vivencias que yo pueda recordar al 100%, tan solo hay vagas memorias. Una de ellas es cuando abrí mis ojos por primera vez y ante mi mirada se encontraban unos seres gigantes, quienes me admiraban con ternura.",
+      "Ahora yo era el rey de la casa, y mis padres seguían siendo mis padres, por supuesto, pero también mis fieles sirvientes. Un día trajeron a alguien más: él era rubio, energético, y con el tiempo esas diferencias me hicieron respetarlo como alguien cercano.",
+      "Poco a poco me sentía más débil, el frío se apoderaba de mi cuerpo. Yo no quería cerrar mis ojos; mi hermano me ladraba para que me quedara despierto, pero cada vez era más difícil permanecer consciente."
     ]
   },
   {
-    id: "cuaderno-lluvia",
-    title: "Cuaderno de Lluvia",
-    genre: "Poesía",
-    year: "2023",
-    readTime: "6 min",
-    cover: "assets/images/cover-4.jpg",
-    synopsis: "Serie de poemas breves escritos frente a ventanas empañadas sobre la fugacidad urbana, el otoño y la tinta sobre papel húmedo.",
+    id: "ilusion-primavera",
+    title: "La ilusión de la primavera",
+    genre: "Fantasía urbana",
+    year: "2026",
+    readTime: "18 min",
+    cover: "assets/images/Kamijou.webp",
+    pdf: "assets/text/La ilusión de la primavera (Kamijou Touma y Chicas magicas).pdf",
+    synopsis: "Durante una tranquila caminata invernal por Tokio, Kamijou Touma se topa con la brutal ejecución de dos villanas a manos de una chica mágica desilusionada y decide interponerse para desafiar su retorcida idea de justicia.",
     excerpt: [
-      "I. Detrás del vidrio la avenida se disuelve en trazos ámbar; / ningún reloj mide el instante en que una gota decide caer.",
-      "II. Escribo tu nombre con la yema del dedo sobre el vaho / sabiendo que la tarde lo borrará con cortesía, / como borra el viento las huellas en la orilla.",
-      "III. Queda, sin embargo, la tibieza del cuarto, / una taza en silencio y la certeza / de que todo lo frágil merece ser contado."
+      "Como de costumbre, Tokio bullía con el incesante parloteo y las brillantes luces de neón, aunque las calles estaban cubiertas de nieve y los últimos adornos navideños. Era el momento perfecto para que Kamijou Touma se tomara un respiro.",
+      "—Tienes razón, esto no es un espectáculo —la voz de Touma resonó por la ahora silenciosa plaza, dando un paso al frente—. Y creo que lo que estás haciendo ahora mismo es ir demasiado lejos.",
+      "—¡El romper esa jodida ilusión tuya es mi objetivo principal! —gritó Touma, firme ante la lanza de energía rosa."
+    ]
+  },
+  {
+    id: "my-familiar-accelerator",
+    title: "My Familiar Accelerator",
+    genre: "Fantasía Isekai",
+    year: "2025",
+    readTime: "14 min",
+    cover: "assets/images/Accelerator.jpeg",
+    pdf: "assets/text/My Familiar Accelerator.pdf",
+    synopsis: "Tras un fallido ritual de invocación en la Academia Precantatio, una insegura maga llamada Celest arrastra accidentalmente a Accelerator desde Ciudad Academia hasta un mundo medieval, atándolo a un pacto de familiar que ninguno de los dos esperaba.",
+    excerpt: [
+      "When he opened his eyes, Accelerator found himself in something like a never ending darkness. —Accelerator /return —said the voice of a girl—. It seems you're no longer in Academy City.",
+      "Celest froze, her brown eyes fixed on his face in the dim light of her dorm room at Academy Precantatio. —I—I'm... Celest. You're... my familiar. I summoned you.",
+      "—Let me be clear. I'm not alright with someone just taking me away from my own business. Yet, it seems I may be stuck around here for a while unless you have a way to bring me back to my own world."
     ]
   }
 ];
 
 export const socialLinks = [
   {
-    name: "Substack · Boletín",
-    handle: "@leong.escribe",
-    url: "#redes",
-    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v4H4z"></path><path d="M4 10h16v10l-8-4-8 4V10z"></path></svg>`
-  },
-  {
     name: "Instagram",
-    handle: "@leong.letras",
-    url: "#redes",
+    handle: "@kurosaki_de",
+    url: "https://instagram.com/kurosaki_de",
     icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>`
   },
   {
-    name: "X / Twitter",
-    handle: "@leong_autor",
-    url: "#redes",
+    name: "Twitter / X",
+    handle: "@JustALemonKuro",
+    url: "https://x.com/JustALemonKuro",
     icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l16 16"></path><path d="M20 4L4 20"></path></svg>`
   },
   {
-    name: "Goodreads",
-    handle: "Perfil de Autor",
+    name: "Discord",
+    handle: "lazybones89",
     url: "#redes",
-    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>`
+    copyValue: "lazybones89",
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12h.01M15 12h.01"></path><path d="M7.5 7.5c3.5-1 5.5-1 9 0"></path><path d="M7 16.5c3.5 1 6.5 1 10 0"></path><path d="M15.5 17c0 1 1.5 3 2 3 1.5 0 2.833-1.667 3.5-3 .667-1.667.5-5.833-1.5-11.5-1.457-1.015-3-1.34-4.5-1.5l-.972 1.923a11.913 11.913 0 0 0-4.056 0L9 4c-1.5.16-3.043.485-4.5 1.5C2.5 11.167 2.333 15.333 3 17c.667 1.333 2 3 3.5 3 .5 0 2-2 2-3"></path></svg>`
   }
 ];
